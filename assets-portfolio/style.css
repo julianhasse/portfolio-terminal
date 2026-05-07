@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Hermes dark palette */
+    --primary:        #FFD700;
+    --accent:         #FFBF00;
+    --border:         #CD7F32;
+    --text:           #FFF8DC;
+    --muted:          #CC9B1F;
+    --label:          #DAA520;
+    --prompt:         #FFF8DC;
+    --ok:             #4CAF50;
+    --warn:           #FFA726;
+    --error:          #EF5350;
+    --status-bg:      #1A1A2E;
+    --selection-bg:   #3A3A55;
+    --bg-color:       #0E0E1A;
+}
+
+body {
+    background: var(--bg-color);
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'IBM Plex Mono', Menlo, 'Courier New', monospace;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+}
+
+#terminal-header {
+    padding: 40px 40px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.terminal-body {
+    padding: 16px 40px 40px;
+    flex: 1;
+    overflow-y: auto;
+    font-size: 15px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+
+/* Hermes scrollbar: narrow, muted track, gold thumb on grab */
+.terminal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 0;
+    opacity: 0.6;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+#output {
+    margin-bottom: 10px;
+}
+
+.output-line {
+    margin-bottom: 4px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* User command echo: label color, primary prompt glyph */
+.command {
+    color: var(--label);
+    margin-bottom: 3px;
+}
+
+.command .prompt {
+    color: var(--primary);
+}
+
+.error {
+    color: var(--error);
+}
+
+.success {
+    color: var(--text);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ASCII banner in primary gold */
+.ascii-art {
+    color: var(--primary);
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+.info-section {
+    margin: 5px 0;
+}
+
+.info-section h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.info-section p {
+    color: var(--text);
+    margin-bottom: 3px;
+}
+
+.info-section ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.info-section li {
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+/* Tool/activity glyph ┊ for list items */
+.info-section li::before {
+    content: "┊ ";
+    color: var(--accent);
+}
+
+/* Secondary metadata (e.g. project tech stack) */
+.tech-label {
+    margin-left: 20px;
+    color: var(--muted);
+}
+
+.link {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link:hover {
+    color: var(--primary);
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* Input prompt glyph ❯ */
+.prompt {
+    color: var(--prompt);
+    user-select: none;
+}
+
+#command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    caret-color: transparent;
+}
+
+/* Boot sequence [ OK ] label */
+.boot-ok {
+    color: var(--ok);
+}
+
+/* Cursor in primary gold */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 18px;
+    background: var(--primary);
+    animation: blink 1s step-end infinite;
+    position: absolute;
+    left: 20px;
+}
+
+@keyframes blink {
+    0%, 50%  { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.typing {
+    overflow: hidden;
+    border-right: 2px solid var(--primary);
+    white-space: nowrap;
+    animation: typing 2s steps(40, end), blink-border 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+@keyframes blink-border {
+    50% { border-color: transparent; }
+}
+
+/* Help command names in label gold, descriptions in muted amber */
+.help-command {
+    color: var(--label);
+    margin-left: 20px;
+}
+
+.help-description {
+    color: var(--muted);
+    margin-left: 10px;
+}
+
+/* Resume layout */
+.resume-rule {
+    color: var(--border);
+    margin: 4px 0 8px;
+    user-select: none;
+}
+
+.resume-header-name {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.resume-entry {
+    margin-bottom: 10px;
+}
+
+.resume-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.resume-company {
+    color: var(--label);
+    font-weight: 600;
+}
+
+.resume-period {
+    color: var(--muted);
+    font-size: 0.88em;
+    white-space: nowrap;
+}
+
+.resume-desc {
+    color: var(--text);
+    padding-left: 16px;
+    margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+    #terminal-header {
+        padding: 20px 20px 12px;
+    }
+    .terminal-body {
+        padding: 12px 20px 20px;
+        font-size: 13px;
+    }
+}
